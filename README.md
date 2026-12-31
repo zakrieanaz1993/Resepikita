@@ -2,6 +2,8 @@
 
 App resepi untuk telefon dan web: simpan resepi, masak langkah demi langkah, kalendar menu dan checklist bahan.
 
+Laman: https://zakrieanaz1993.github.io/Resepikita/
+
 ## Cara jalankan
 
 Tiada pemasangan diperlukan. Buka `index.html` dalam pelayar, atau jalankan pelayan ringkas:
