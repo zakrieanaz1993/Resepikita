@@ -1,39 +1,38 @@
 # Resepikita
 
-App resepi untuk telefon dan web: simpan resepi, masak langkah demi langkah, kalendar menu dan checklist bahan.
+App resepi untuk telefon dan web: resepi masakan Malaysia, checklist bahan, mod masak langkah demi langkah, kalendar menu dan pelan Premium.
 
-Laman: https://zakrieanaz1993.github.io/Resepikita/
+JavaScript biasa dengan Vite. Tiada React.
 
-## Cara jalankan
-
-Tiada pemasangan diperlukan. Buka `index.html` dalam pelayar, atau jalankan pelayan ringkas:
+## Jalankan
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Kemudian buka http://localhost:8000.
+Untuk hasil akhir: `npm run build`, folder `dist` sedia dimuat naik. Laman ini juga jalan terus tanpa build, contohnya di GitHub Pages.
 
 ## Struktur
 
 | Fail | Isi |
 |---|---|
-| `index.html` | Seluruh app: HTML, CSS dan JavaScript |
-| `img/<nama>-w.webp` | Foto lebar untuk halaman resepi |
-| `img/<nama>-s.webp` | Foto segi empat sama untuk kad |
-| `img/<nama>-c.webp` | Pinggan bulat 400 px |
-| `img/<nama>-t.webp` | Pinggan bulat kecil 168 px |
+| `index.html` | Rangka halaman |
+| `src/resepi.js` | Senarai resepi asal |
+| `src/main.js` | Semua fungsi app |
+| `src/style.css` | Semua gaya |
+| `img/` | Gambar: `-w` lebar, `-s` segi empat, `-c` pinggan bulat, `-t` kecil |
 
-## Tempat penting dalam `index.html`
+## Tempat penting dalam `src/main.js`
 
-- `START`: senarai resepi asal
-- `PRO_RESEPI`: resepi yang dikunci untuk Guest
-- `BAYAR`: harga dan pautan Stripe untuk pelan Bulanan dan Tahunan
-- `CIRI`: teks bagi setiap ciri Premium
-- `tier()`: menentukan sama ada pengguna Guest atau Premium
+- `tier()`: menentukan Guest atau Premium
+- `CIRI`: ciri yang dikunci untuk Guest
+- `PRO_RESEPI`: resepi yang dikunci
+- `BAYAR`: harga dan pautan Stripe
+- `connect()`, `put()`, `del()`: lapisan data, tempat untuk sambungkan Supabase
 
 ## Had semasa
 
-- Log masuk, resepi yang dikongsi, ulasan dan status Premium menggunakan pangkalan data artifact Claude. Di luar Claude, semua orang masuk sebagai Guest dan data disimpan dalam pelayar sahaja.
-- Kunci Premium hanya pada paparan. Kandungan resepi Premium ada dalam kod, jadi jangan jual akses sebelum ia dipindahkan ke pelayan.
-- Pengaktifan automatik selepas bayaran Stripe memerlukan pelayan dengan webhook, contohnya Supabase.
+- `window.claude` hanya wujud dalam Claude. Di tempat lain semua orang ialah Guest, dan data disimpan dalam pelayar sahaja.
+- Kunci Premium hanya pada paparan. Pindahkan resepi Premium ke pangkalan data sebelum menjual akses.
+- Pengaktifan automatik selepas bayaran Stripe perlu webhook di pelayan.
